@@ -1,0 +1,6 @@
+.DS_Store
+*.pyc
+id_rsa
+id_rsa.pub
+*.pem
+Mac/ssh/key
