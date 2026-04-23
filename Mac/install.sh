@@ -2,9 +2,6 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SOURCE_FILE="${SCRIPT_DIR}/.gitconfig"
-TARGET_FILE="${HOME}/.gitconfig"
-BACKUP_DIR="${HOME}/.mydevtools-backup"
 
 log() {
   echo "[mydevtools] $*"
@@ -15,25 +12,15 @@ fail() {
   exit 1
 }
 
-validate_source() {
-  [[ -f "${SOURCE_FILE}" ]] || fail "source file not found: ${SOURCE_FILE}"
-}
+install_symlink_force() {
+  local source_file="$1"
+  local target_file="$2"
 
-backup_target_if_exists() {
-  [[ -e "${TARGET_FILE}" || -L "${TARGET_FILE}" ]] || return 0
-
-  mkdir -p "${BACKUP_DIR}"
-  local timestamp backup_file
-  timestamp="$(date +%Y%m%d-%H%M%S)"
-  backup_file="${BACKUP_DIR}/.gitconfig.${timestamp}"
-
-  log "Backing up ${TARGET_FILE} -> ${backup_file}"
-  mv "${TARGET_FILE}" "${backup_file}"
-}
-
-install_symlink() {
-  log "Creating symlink ${TARGET_FILE} -> ${SOURCE_FILE}"
-  ln -s "${SOURCE_FILE}" "${TARGET_FILE}"
+  [[ -e "${source_file}" || -L "${source_file}" ]] || fail "source not found: ${source_file}"
+  mkdir -p "$(dirname "${target_file}")"
+  rm -rf "${target_file}"
+  ln -s "${source_file}" "${target_file}"
+  log "Linked ${target_file} -> ${source_file}"
 }
 
 verify_result() {
@@ -41,16 +28,16 @@ verify_result() {
   merge_tool="$(git config --global --get merge.tool || true)"
   diff_tool="$(git config --global --get diff.tool || true)"
 
-  log "Installed symlink:"
-  ls -l "${TARGET_FILE}"
+  log "Installed symlinks:"
+  ls -ld "${HOME}/.gitconfig" "${HOME}/.zshrc" "${HOME}/.myzsh"
   log "merge.tool = ${merge_tool:-<empty>}"
   log "diff.tool  = ${diff_tool:-<empty>}"
 }
 
 main() {
-  validate_source
-  backup_target_if_exists
-  install_symlink
+  install_symlink_force "${SCRIPT_DIR}/.gitconfig" "${HOME}/.gitconfig"
+  install_symlink_force "${SCRIPT_DIR}/.zshrc" "${HOME}/.zshrc"
+  install_symlink_force "${SCRIPT_DIR}/zsh" "${HOME}/.myzsh"
   verify_result
 }
 
