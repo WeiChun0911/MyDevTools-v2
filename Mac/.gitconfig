@@ -1,0 +1,18 @@
+[user]
+    name = Willy Liu
+    email = weichun0911@gmail.com
+
+[merge]
+    tool = cursor
+
+[mergetool "cursor"]
+    cmd = cursor --wait $MERGED
+
+[diff]
+    tool = cursor
+
+[difftool]
+    prompt = false
+
+[difftool "cursor"]
+    cmd = cursor --wait --diff $LOCAL $REMOTE
