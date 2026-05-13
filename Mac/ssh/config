@@ -1,0 +1,7 @@
+# GitHub（CLI / Git SSH remote）
+# 私鑰留在本機 ~/.ssh/，勿將金鑰檔 commit 進 repo
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/fork_ssh_key
+  IdentitiesOnly yes

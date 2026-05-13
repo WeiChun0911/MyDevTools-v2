@@ -29,7 +29,7 @@ verify_result() {
   diff_tool="$(git config --global --get diff.tool || true)"
 
   log "Installed symlinks:"
-  ls -ld "${HOME}/.gitconfig" "${HOME}/.zshrc" "${HOME}/.myzsh"
+  ls -ld "${HOME}/.gitconfig" "${HOME}/.zshrc" "${HOME}/.myzsh" "${HOME}/.ssh/config"
   log "merge.tool = ${merge_tool:-<empty>}"
   log "diff.tool  = ${diff_tool:-<empty>}"
 }
@@ -38,6 +38,7 @@ main() {
   install_symlink_force "${SCRIPT_DIR}/.gitconfig" "${HOME}/.gitconfig"
   install_symlink_force "${SCRIPT_DIR}/.zshrc" "${HOME}/.zshrc"
   install_symlink_force "${SCRIPT_DIR}/zsh" "${HOME}/.myzsh"
+  install_symlink_force "${SCRIPT_DIR}/ssh/config" "${HOME}/.ssh/config"
   verify_result
 }
 

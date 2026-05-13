@@ -11,6 +11,7 @@
 | `~/.gitconfig` | `Mac/.gitconfig` | Git 全域設定（含 Cursor 作為 merge/diff tool） |
 | `~/.zshrc` | `Mac/.zshrc` | zsh 入口；會 `source` 下面模組 |
 | `~/.myzsh` | `Mac/zsh`（目錄） | zsh 模組（例如 `alias.zsh`） |
+| `~/.ssh/config` | `Mac/ssh/config` | OpenSSH 設定；目前含 **GitHub**（`IdentityFile ~/.ssh/fork_ssh_key`），其他 `Host` 可自行追加 |
 
 `~/.zshrc` 與 `~/.myzsh` 會一起處理：入口檔載入 `~/.myzsh/` 下的腳本，兩者缺一都會壞。
 
@@ -37,9 +38,9 @@ source ~/.zshrc
 ## 驗證
 
 ```bash
-ls -ld ~/.gitconfig ~/.zshrc ~/.myzsh
+ls -ld ~/.gitconfig ~/.zshrc ~/.myzsh ~/.ssh/config
 git config --get merge.tool
 git config --get diff.tool
 ```
 
-預期：`ls` 顯示三個路徑皆為 symlink（`->` 指向本 repo 的 `Mac/...`），且 `merge.tool` / `diff.tool` 為 `cursor`（若 `Mac/.gitconfig` 內有設定）。
+預期：`ls` 顯示上述路徑皆為 symlink（`->` 指向本 repo 的 `Mac/...`），且 `merge.tool` / `diff.tool` 為 `cursor`（若 `Mac/.gitconfig` 內有設定）。SSH 可再測：`ssh -T git@github.com`（成功會看到 GitHub 歡迎或權限提示）。
