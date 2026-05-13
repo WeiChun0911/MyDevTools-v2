@@ -1,2 +1,45 @@
 # MyDevTools
-to backup my dev environmental settings and tools
+
+備份與還原本機開發環境設定。
+
+## Symlink 設計
+
+本 repo 把「家目錄裡的設定檔」指到 repo 內的檔案，這樣只維護一份來源、換機或改設定都從 repo 出發。
+
+| 家目錄路徑 | 指向（repo 內） | 用途 |
+|------------|-----------------|------|
+| `~/.gitconfig` | `Mac/.gitconfig` | Git 全域設定（含 Cursor 作為 merge/diff tool） |
+| `~/.zshrc` | `Mac/.zshrc` | zsh 入口；會 `source` 下面模組 |
+| `~/.myzsh` | `Mac/zsh`（目錄） | zsh 模組（例如 `alias.zsh`） |
+
+`~/.zshrc` 與 `~/.myzsh` 會一起處理：入口檔載入 `~/.myzsh/` 下的腳本，兩者缺一都會壞。
+
+### 安裝腳本怎麼做
+
+`Mac/install.sh` 會對每個目標：
+
+1. 確認 repo 內來源存在  
+2. `rm -rf` 該路徑（若已存在檔案或舊 symlink 會被刪掉，**沒有自動備份**）  
+3. `ln -s` 建立 symbolic link  
+
+因此：**重複執行結果相同（實務上可視為冪等）**，但每次都會先刪再建；若路徑上曾是你手寫的檔案，請先自行備份。
+
+目前**不包含** `~/.aws/config` 等 AWS 設定；之後若要再加，再擴充 `install.sh` 即可。
+
+## 安裝
+
+```bash
+cd ~/Project/MyDevTools-v2
+bash Mac/install.sh
+source ~/.zshrc
+```
+
+## 驗證
+
+```bash
+ls -ld ~/.gitconfig ~/.zshrc ~/.myzsh
+git config --get merge.tool
+git config --get diff.tool
+```
+
+預期：`ls` 顯示三個路徑皆為 symlink（`->` 指向本 repo 的 `Mac/...`），且 `merge.tool` / `diff.tool` 為 `cursor`（若 `Mac/.gitconfig` 內有設定）。
