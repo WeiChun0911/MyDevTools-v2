@@ -8,7 +8,7 @@
 
 | 家目錄路徑 | 指向（repo 內） | 用途 |
 |------------|-----------------|------|
-| `~/.gitconfig` | `Mac/.gitconfig` | Git 全域設定（含 Cursor 作為 merge/diff tool）；`[user]` 身分改由 `~/.gitconfig.local` 提供 |
+| `~/.gitconfig` | `Mac/.gitconfig` | Git 全域設定（含 VS Code 作為 merge/diff tool）；`[user]` 身分改由 `~/.gitconfig.local` 提供 |
 | `~/.zshrc` | `Mac/.zshrc` | zsh 入口；會 `source` 下面模組 |
 | `~/.myzsh` | `Mac/zsh`（目錄） | zsh 模組（例如 `alias.zsh`） |
 | `~/.ssh/config` | `Mac/ssh/config` | OpenSSH 設定；含兩組 GitHub 帳號：`github.com` 用 `~/.ssh/fork_ssh_key`（公司），`github-personal` 用 `~/.ssh/personal_ssh_key`（個人，remote 寫成 `git@github-personal:WeiChun0911/<repo>.git`） |
@@ -53,4 +53,4 @@ git config --get merge.tool
 git config --get diff.tool
 ```
 
-預期：`ls` 顯示上述路徑皆為 symlink（`->` 指向本 repo 的 `Mac/...`），且 `merge.tool` / `diff.tool` 為 `cursor`（若 `Mac/.gitconfig` 內有設定）。SSH 可再測：`ssh -T git@github.com`（成功會看到 GitHub 歡迎或權限提示）。
+預期：`ls` 顯示上述路徑皆為 symlink（`->` 指向本 repo 的 `Mac/...`），且 `merge.tool` / `diff.tool` 為 `vscode`（若 `Mac/.gitconfig` 內有設定）。SSH 可再測：`ssh -T git@github.com`（成功會看到 GitHub 歡迎或權限提示）。

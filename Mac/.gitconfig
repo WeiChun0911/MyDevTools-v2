@@ -6,16 +6,16 @@
     path = ~/.gitconfig.local
 
 [merge]
-    tool = cursor
+    tool = vscode
 
-[mergetool "cursor"]
-    cmd = cursor --wait $MERGED
+[mergetool "vscode"]
+    cmd = code --wait --merge $REMOTE $LOCAL $BASE $MERGED
 
 [diff]
-    tool = cursor
+    tool = vscode
 
 [difftool]
     prompt = false
 
-[difftool "cursor"]
-    cmd = cursor --wait --diff $LOCAL $REMOTE
+[difftool "vscode"]
+    cmd = code --wait --diff $LOCAL $REMOTE
