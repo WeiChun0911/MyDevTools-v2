@@ -1,7 +1,16 @@
 # GitHub（CLI / Git SSH remote）
 # 私鑰留在本機 ~/.ssh/，勿將金鑰檔 commit 進 repo
+
+# 公司帳號（預設）：git@github.com:Titansoft-tw/...
 Host github.com
   HostName github.com
   User git
   IdentityFile ~/.ssh/fork_ssh_key
+  IdentitiesOnly yes
+
+# 個人帳號：remote 改用 git@github-personal:WeiChun0911/<repo>.git
+Host github-personal
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/personal_ssh_key
   IdentitiesOnly yes
