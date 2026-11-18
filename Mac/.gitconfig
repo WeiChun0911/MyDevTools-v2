@@ -1,6 +1,9 @@
-[user]
-    name = Willy Liu
-    email = weichun0911@gmail.com
+# 每台電腦各自的 Git 身分放在 ~/.gitconfig.local（不進 repo），例如：
+#   [user]
+#       name = Willy Liu
+#       email = you@example.com
+[include]
+    path = ~/.gitconfig.local
 
 [merge]
     tool = cursor

@@ -8,10 +8,19 @@
 
 | 家目錄路徑 | 指向（repo 內） | 用途 |
 |------------|-----------------|------|
-| `~/.gitconfig` | `Mac/.gitconfig` | Git 全域設定（含 Cursor 作為 merge/diff tool） |
+| `~/.gitconfig` | `Mac/.gitconfig` | Git 全域設定（含 Cursor 作為 merge/diff tool）；`[user]` 身分改由 `~/.gitconfig.local` 提供 |
 | `~/.zshrc` | `Mac/.zshrc` | zsh 入口；會 `source` 下面模組 |
 | `~/.myzsh` | `Mac/zsh`（目錄） | zsh 模組（例如 `alias.zsh`） |
 | `~/.ssh/config` | `Mac/ssh/config` | OpenSSH 設定；目前含 **GitHub**（`IdentityFile ~/.ssh/fork_ssh_key`），其他 `Host` 可自行追加 |
+
+### Git 身分（每台電腦各自設定）
+
+`Mac/.gitconfig` 不寫 `[user]`，改用 `[include] path = ~/.gitconfig.local`。這個檔案不進 repo，每台電腦自己建立，例如公司電腦用公司 email、個人電腦用個人 email：
+
+```bash
+git config --file ~/.gitconfig.local user.name "Willy Liu"
+git config --file ~/.gitconfig.local user.email "you@example.com"
+```
 
 `~/.zshrc` 與 `~/.myzsh` 會一起處理：入口檔載入 `~/.myzsh/` 下的腳本，兩者缺一都會壞。
 
@@ -39,6 +48,7 @@ source ~/.zshrc
 
 ```bash
 ls -ld ~/.gitconfig ~/.zshrc ~/.myzsh ~/.ssh/config
+git config --get user.email
 git config --get merge.tool
 git config --get diff.tool
 ```
